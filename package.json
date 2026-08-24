@@ -12,6 +12,6 @@
     "test": "node --test tests/analyzer.test.mjs tests/generator.test.mjs tests/keyboardAdjacency.test.mjs tests/commonPasswords.test.mjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }

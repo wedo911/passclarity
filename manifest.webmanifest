@@ -1,0 +1,12 @@
+{
+  "name": "passclarity — explainable password checker",
+  "short_name": "passclarity",
+  "description": "See exactly why a password is guessable, and generate a strong passphrase with knowable entropy. Runs entirely in your browser.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f1420",
+  "theme_color": "#0f1420",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>passclarity — see exactly why a password is weak</title>
+<meta name="description" content="An explainable password checker that names the exact guessable pattern (not just a strength bar), plus a passphrase generator with knowable, honest entropy. Runs entirely in your browser." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <div class="brand">
+      <img src="favicon.svg" alt="" width="28" height="28" />
+      <h1 data-i18n="title">passclarity</h1>
+    </div>
+    <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">العربية</button>
+  </header>
+
+  <p class="tagline" data-i18n="tagline">Not just a strength bar — the exact reason a password is guessable.</p>
+
+  <p class="privacy-badge" data-i18n="privacyBadge">
+    Runs 100% in your browser. Nothing you type is ever sent anywhere.
+  </p>
+  <p class="caution-note" data-i18n="cautionNote"></p>
+
+  <main>
+    <section class="check-section">
+      <h2 data-i18n="checkHeading">Check a password</h2>
+      <label for="password-input" data-i18n="inputLabel">Password to check:</label>
+      <div class="password-row">
+        <input
+          type="password"
+          id="password-input"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          data-i18n-placeholder="placeholder"
+          placeholder="Type or paste a password…"
+        />
+        <button type="button" id="toggle-visibility" data-i18n="showBtn">Show</button>
+      </div>
+
+      <section id="results" class="results" hidden aria-live="polite">
+        <div class="verdict-card">
+          <div class="gauge">
+            <div id="gauge-fill" class="gauge-fill"></div>
+          </div>
+          <div id="verdict-label" class="verdict-label"></div>
+        </div>
+
+        <h3 data-i18n="findingsHeading">What we found</h3>
+        <ul id="findings-list" class="findings-list"></ul>
+
+        <div class="entropy-box">
+          <div class="entropy-row">
+            <span data-i18n="entropyLabel">Theoretical max entropy</span>:
+            <strong id="entropy-value">0</strong> bits
+          </div>
+          <p class="entropy-note" data-i18n="entropyNote"></p>
+        </div>
+      </section>
+    </section>
+
+    <section class="generate-section">
+      <h2 data-i18n="generateHeading">Generate a strong passphrase</h2>
+      <p data-i18n="generateIntro"></p>
+
+      <div class="aid-row">
+        <label for="syllable-count" data-i18n="syllablesLabel">Syllables</label>
+        <input type="range" id="syllable-count" min="3" max="8" step="1" value="4" />
+        <span id="syllable-count-value">4</span>
+      </div>
+
+      <div class="generated-row">
+        <output id="generated-passphrase" class="generated-passphrase"></output>
+        <button type="button" id="copy-btn" data-i18n="copyBtn" disabled>Copy</button>
+      </div>
+      <div class="generated-entropy" id="generated-entropy-row" hidden>
+        <span id="generated-entropy-value"></span> <span data-i18n="generatedEntropy">bits of entropy</span>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="generate-btn" class="primary" data-i18n="generateBtn">Generate</button>
+      </div>
+    </section>
+
+    <p class="disclaimer" data-i18n="disclaimer"></p>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerNote">Open source, MIT licensed. No tracking, no analytics, no backend.</span>
+    ·
+    <a href="https://github.com/wedo911/passclarity" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+</div>
+
+<script type="module" src="js/app.mjs"></script>
+</body>
+</html>

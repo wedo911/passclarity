@@ -1,3 +1,13 @@
+> ### 📦 This tool now lives in **[clearbox](https://github.com/wedo911/clearbox)**
+>
+> It has been merged into a single toolkit with six sibling tools, sharing one design and one bilingual (EN/AR) interface.
+>
+> **→ Use it here: https://wedo911.github.io/clearbox/tools/password/**
+>
+> This repository stays up so existing links keep working, but development continues in clearbox.
+
+---
+
 # passclarity
 
 Not another opaque strength-meter bar. Type a password and get the *exact*
